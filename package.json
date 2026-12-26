@@ -1,0 +1,21 @@
+{
+  "name": "bangla-video-studio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server/index.js",
+    "make": "node server/make.js",
+    "test": "node --test \"server/test/*.test.js\""
+  },
+  "dependencies": {
+    "@fontsource/hind-siliguri": "6.0.0",
+    "@remotion/bundler": "4.0.551",
+    "@remotion/player": "4.0.551",
+    "@remotion/renderer": "4.0.551",
+    "esbuild": "0.28.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.551"
+  }
+}

@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>বাংলা ভিডিও স্টুডিও</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23CF3A24'/%3E%3Cpath d='M12 9v14l11-7z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:'Hind Siliguri';font-weight:500;src:url(/font/hind-siliguri-bengali-500-normal.woff2) format('woff2');unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+200C-200D,U+20B9,U+25CC}
+@font-face{font-family:'Hind Siliguri';font-weight:700;src:url(/font/hind-siliguri-bengali-700-normal.woff2) format('woff2');unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+200C-200D,U+20B9,U+25CC}
+@font-face{font-family:'Hind Siliguri';font-weight:500;src:url(/font/hind-siliguri-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:'Hind Siliguri';font-weight:700;src:url(/font/hind-siliguri-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+:root{--pri:#CF3A24;--tur:#F4B02A;--ink:#ECEEF1;--mut:#A8B0BB;--line:#383D46;--bg:#191B1F;--card:#23262C;--in:#15171A;--up:#2F343C}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{color-scheme:dark;accent-color:var(--pri);scroll-padding-top:16px;scrollbar-gutter:stable}
+a{color:#8CC8FF}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.6 'Hind Siliguri',sans-serif}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--tur);outline-offset:2px}
+header{background:var(--card);border-bottom:1px solid var(--line)}
+.in{max-width:1080px;margin:0 auto;padding:0 20px}
+header .in{display:flex;align-items:flex-end;gap:8px 28px;flex-wrap:wrap;padding-top:14px}
+header b{font-size:22px;padding-bottom:12px}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav button:hover{color:var(--ink);text-decoration:underline;text-underline-offset:6px}
+nav button[aria-current=page]:hover{color:var(--ink);text-decoration:none}
+nav button{background:none;border:0;color:var(--mut);padding:10px 16px 12px;cursor:pointer;border-radius:10px 10px 0 0}
+nav button[aria-current=page]{background:var(--bg);color:var(--ink);font-weight:700}
+main.in{padding-top:32px;padding-bottom:96px}
+h1{font-size:28px;line-height:1.35;margin:0 0 6px}
+h2{font-size:20px;line-height:1.4;margin:36px 0 12px}.card>h2:first-child{margin-top:0}
+p{margin:0 0 12px;max-width:68ch}
+.mut{color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+textarea,input[type=text],input[type=password],input[type=number],select{width:100%;background:var(--in);border:1px solid #4A515C;border-radius:10px;padding:10px 12px}
+textarea{resize:vertical;min-height:84px;display:block}
+select{appearance:none;padding-right:38px;background:var(--in) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23A8B0BB' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center}
+select#cnt{width:76px}
+input[type=checkbox]{width:20px;height:20px;margin:0;flex:none}
+.chk{display:flex;gap:10px;align-items:center;font-weight:500;cursor:pointer}
+.field+.small,select+.small,input+.small{margin-top:6px}
+.half{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}.half .card{height:100%}.half label:first-child{margin-top:0}
+.sub{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:20px 0;overflow-x:auto}
+.sub button{background:none;border:0;border-bottom:3px solid transparent;padding:10px 14px;cursor:pointer;white-space:nowrap;color:var(--mut)}
+.sub button:hover{color:var(--ink)}.sub button[aria-pressed=true]{color:var(--ink);font-weight:700;border-color:var(--pri)}
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.vid{padding:0;overflow:hidden;text-align:left;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column}
+.vid:hover{border-color:var(--pri)}
+.vid img,.vid .ph{width:100%;aspect-ratio:16/9;object-fit:cover;background:#363B44;display:block}
+.vid>span:last-child{padding:12px 14px 14px;display:grid;gap:6px;justify-items:start}.vid b{line-height:1.45}
+.tag{font-size:15px;line-height:1.4;padding:3px 10px;border-radius:7px;background:#363B44;color:var(--ink)}
+.tag.done{background:#1D4030;color:#A9E8C6}.tag.working,.tag.queued,.tag.review{background:#4A3B12;color:#FFDD8F}.tag.error{background:#552218;color:#FFC0B4}
+.find{display:flex;gap:10px}.find input{flex:1}
+.save{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:12px 0;margin-top:20px;z-index:2}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 10px}.head h2{margin:0}
+.score{display:flex;align-items:center;gap:10px}.score i{display:block;height:8px;width:90px;border-radius:4px;background:linear-gradient(var(--tur),var(--tur)) 0/calc(var(--v)*1%) no-repeat #363B44}
+label{display:block;font-weight:700;margin:16px 0 4px}
+.btn{background:var(--pri);color:#fff;border:1px solid var(--pri);border-radius:10px;padding:10px 18px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
+.btn:hover{background:#B52F1B}.btn.alt{background:var(--up);border-color:#4A515C;color:var(--ink)}.btn.alt:hover{background:#3B414B}
+.btn:disabled{opacity:.55;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.list{display:grid;gap:10px}#ideas:not(:empty){margin-top:14px}
+.item{display:flex;gap:16px;align-items:center;text-align:left;width:100%;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.item:hover{border-color:var(--pri)}
+.item img,.item .ph{width:112px;height:63px;object-fit:cover;border-radius:8px;background:#363B44;flex-shrink:0}
+.item span{min-width:0;overflow-wrap:anywhere}
+.item small,.small{font-size:15px;color:var(--mut)}
+.bar{height:10px;border-radius:5px;background:#363B44;overflow:hidden;margin:10px 0}
+.bar i{display:block;height:100%;background:var(--tur);transition:width .4s}
+.steps{display:flex;flex-wrap:wrap;gap:4px 18px;list-style:none;padding:0;margin:10px 0 0;font-size:15px;color:var(--mut)}
+.steps .on{color:var(--ink);font-weight:700}.steps .ok{color:#7FD6A8}
+.note{border-radius:12px;padding:14px 18px;margin:14px 0;background:#3A3118;border:1px solid #6B5923}
+.note.bad{background:#43211C;border-color:#7E3D33}
+.note ul{margin:6px 0 0;padding-left:22px}
+.two{display:grid;grid-template-columns:300px 1fr;gap:28px;align-items:start}
+video{width:100%;border-radius:14px;background:#000;display:block;aspect-ratio:9/16}
+.thumb{width:100%;max-width:460px;border-radius:12px;display:block;border:1px solid var(--line)}
+.scene{border-top:1px solid var(--line);padding:20px 0;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:0 24px}.scene>b{grid-column:1/-1;font-size:18px}.scene textarea{min-height:132px}
+.scene label{margin-top:8px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:0}
+.agents{display:grid;grid-template-columns:330px minmax(0,1fr);gap:24px;align-items:start;margin-top:20px}
+.agents .pick{display:grid;gap:4px}
+.pick button{text-align:left;background:none;border:1px solid transparent;border-radius:10px;padding:9px 14px;cursor:pointer;line-height:1.45}
+.pick button:hover{background:var(--up)}.pick button[aria-pressed=true]{background:var(--up);border-color:var(--pri)}
+.pick small{display:block;font-size:15px;color:var(--mut)}
+.stick{position:sticky;top:16px}
+.log{list-style:none;margin:0;padding:0}.log li{padding:8px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:150px 1fr;gap:4px 16px}.log li:first-child,.scene:first-child{border:0}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:16px}th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:middle}th{color:var(--mut);font-size:15px}td:last-child,th:last-child{padding-right:0;text-align:right}td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.btn.s{padding:7px 14px;font-size:15px}
+.wm{display:grid;grid-template-columns:1fr 234px;gap:32px;align-items:start}
+#prev{position:relative;width:234px;height:416px;border-radius:14px;background:#C73A22;overflow:hidden}
+#prev div{position:absolute;color:#fff;font-weight:700;white-space:nowrap;text-shadow:0 0 2px #000a;display:flex;align-items:center;gap:3px;line-height:1.4}
+#prev div.ch{text-shadow:none}#prev div.cap{background:#13201B;border-radius:5px;padding:3px 9px;font-size:11px;text-shadow:none;left:50%;transform:translateX(-50%)}
+#prev div.big{font-size:24px;left:0;right:0;justify-content:center;text-shadow:none}#prev u{position:absolute;left:52px;top:104px;width:130px;height:130px;border-radius:50%;background:#F3EDE6;border:9px solid #fff;outline:4px solid var(--tur)}
+#msg{border:1px solid #5A6270;position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#0C0D0F;color:#fff;padding:12px 20px;border-radius:12px;max-width:min(92vw,560px);z-index:5}
+#msg:empty{display:none}
+#res:not(:empty),.stick details{margin-top:16px}summary{cursor:pointer;font-weight:700;padding:8px 0}
+@media(max-width:760px){.in{padding:0 16px}main.in{padding-top:24px}h1{font-size:25px}.card{padding:16px}.wm,.log li,.two,.half,.scene,.agents{grid-template-columns:minmax(0,1fr)}.two video{max-width:300px;margin:auto}.stick{position:static}
+nav{width:100%}nav button{flex:1;padding:10px 4px 12px}header b{padding-bottom:0}#prev{margin:auto}
+.kw thead{display:none}.kw tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}.kw td{display:flex;gap:10px;justify-content:space-between;border:0;padding:3px 0;text-align:left}.kw td[data-l]::before{content:attr(data-l);color:var(--mut)}.kw td:first-child{display:block}.kw td:last-child{justify-content:flex-start;padding-top:8px}
+.vids{grid-template-columns:1fr 1fr;gap:12px}.vid>span:last-child{padding:10px}}
+@media(max-width:420px){.vids{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block}
+.ic{background:none;border:0;border-radius:8px;min-width:38px;height:38px;display:grid;place-items:center;cursor:pointer;color:var(--ink);flex:none}.ic:hover{background:var(--up)}.ic:disabled{opacity:.35;cursor:default;background:none}
+.lk{background:none;border:0;padding:0;font-weight:700;text-decoration:underline;cursor:pointer}
+/* এডিটর */
+html:has(body.ed){scrollbar-gutter:auto}body.ed{overflow:hidden;font-size:16px;line-height:1.5}body.ed header{display:none}
+body.ed main.in{max-width:none;margin:0;padding:0;height:100dvh;display:grid;grid-template:auto auto minmax(0,1fr) auto/84px 300px minmax(0,1fr) 320px;grid-template-areas:'top top top top' 'bar bar bar bar' 'rail panel stage insp' 'tl tl tl tl'}
+.top{grid-area:top;display:flex;align-items:center;gap:6px;padding:8px 12px;background:var(--card);border-bottom:1px solid var(--line)}.top input{width:min(420px,40vw);background:none;border-color:transparent;font-weight:700;padding:6px 10px}.top input:hover,.top input:focus{border-color:#4A515C;background:var(--in)}.sp{flex:1}.top .btn{padding:7px 18px;margin-left:8px;white-space:nowrap}#sv{font-size:15px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#bar{grid-area:bar}#bar .note{margin:0;border-radius:0;border-width:0 0 1px;padding:9px 16px;display:flex;gap:14px;align-items:center;justify-content:space-between}
+.rail{grid-area:rail;background:var(--card);border-right:1px solid var(--line);overflow-y:auto;padding:6px;display:flex;flex-direction:column;gap:2px;scrollbar-width:none}
+.rail button{background:none;border:0;border-radius:10px;padding:8px 2px 6px;cursor:pointer;color:var(--mut);display:grid;justify-items:center;gap:2px;font-size:13px;line-height:1.35}.rail button:hover{color:var(--ink)}.rail button[aria-selected=true]{background:var(--up);color:#fff}.rail button:disabled{opacity:.45;cursor:default}
+.panel,.insp{overflow-y:auto;padding:14px 16px 24px;background:#1F2227;scrollbar-width:thin;scrollbar-color:#4A515C transparent}.panel{grid-area:panel;border-right:1px solid var(--line)}.insp{grid-area:insp;border-left:1px solid var(--line)}
+.ed h2{font-size:18px;margin:0 0 8px}.ed label{margin:14px 0 4px;font-size:15px;font-weight:500;color:var(--mut)}.ed label.chk{color:var(--ink);font-size:16px}.ed .panel p,.ed .insp p{font-size:15px;margin:8px 0}.ed .note{font-size:15px;padding:10px 12px;margin:10px 0}.ed textarea,.ed input[type=text],.ed select{padding:8px 10px;border-radius:8px}.ed input[type=range]{width:100%;margin:6px 0}.ed .btn.s{padding:6px 12px}.ed .row{margin-top:8px}.ed pre{font-size:15px;padding:10px 12px;max-height:200px;overflow:auto;background:var(--in)}.ed .head{margin:14px 0 6px}.ed .log li{grid-template-columns:1fr;font-size:15px;gap:0}.ed .pick{display:grid;gap:4px}.ed .panel video{max-width:200px;margin:10px auto}
+.lib{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.lib button{aspect-ratio:1;background:#EDE8DE;border:3px solid transparent;border-radius:10px;padding:8px;cursor:pointer}.lib button:hover{background:#fff}.lib button[aria-pressed=true]{border-color:var(--pri);background:#fff}.lib svg{width:100%;height:100%;display:block}
+.pic{width:46px;height:46px;flex:none;background:#EDE8DE;border:3px solid transparent;border-radius:10px;padding:4px;cursor:pointer}.pic svg{width:100%;height:100%;display:block}.pic[aria-pressed=true]{border-color:var(--pri)}.it{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.sw{display:flex;gap:8px}.sw button{width:38px;height:38px;border-radius:50%;border:2px solid #59616D;cursor:pointer;padding:0;font-size:13px;background:var(--in)}.sw button[aria-pressed=true]{outline:3px solid #fff;outline-offset:2px}
+.stage{grid-area:stage;display:grid;place-items:center;padding:14px;background:#101114;min-height:0}#screen.on{height:100%;aspect-ratio:9/16;max-width:100%;border-radius:6px;overflow:hidden;background:#000}
+.work{width:min(440px,100%);text-align:center}.work ol{list-style:none;padding:0;margin:18px 0;display:grid;grid-template-columns:1fr 1fr;gap:6px 20px;text-align:left}.work li{color:var(--mut);padding-left:24px;position:relative}.work li::before{content:'';position:absolute;left:2px;top:7px;width:10px;height:10px;border-radius:50%;border:2px solid #59616D}.work .ok{color:var(--ink)}.work .ok::before{background:#58C48E;border-color:#58C48E}.work .on{color:#fff;font-weight:700}.work .on::before{background:var(--tur);border-color:var(--tur)}
+.tl{grid-area:tl;background:var(--card);border-top:1px solid var(--line);min-width:0}.tools{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:4px 12px;border-bottom:1px solid var(--line)}.tools .g{display:flex;align-items:center;gap:2px}.tools .zoom{justify-self:end;margin:0;gap:10px}.zoom input{width:130px!important}.ic.big{background:var(--pri);color:#fff;border-radius:50%;margin:0 8px}.ic.big:hover{background:#B52F1B}.ic.big .i{fill:currentColor}#clk{font-variant-numeric:tabular-nums;font-size:15px;min-width:124px}
+.tlb{overflow-x:auto;position:relative;scrollbar-width:thin;scrollbar-color:#59616D transparent;user-select:none}#tracks{position:relative;width:calc(var(--w,100%) + 112px);min-width:100%;padding-bottom:8px;min-height:190px}
+.tr{display:flex;height:34px;margin-top:4px}.tr>b{position:sticky;left:0;z-index:3;width:96px;flex:none;background:var(--card);font-size:14px;font-weight:500;color:var(--mut);padding-left:12px;display:flex;align-items:center}.tr>div{position:relative;width:var(--w);background:#1B1D21;border-radius:6px}
+.ruler{height:26px;margin:0}.ruler>div{background:none;cursor:pointer}.ruler i{position:absolute;bottom:2px;font-style:normal;font-size:13px;color:var(--mut);padding-left:5px;border-left:1px solid #59616D;line-height:1.2;pointer-events:none}
+.clips{height:52px}.clip{position:absolute;top:0;height:100%;border:2px solid transparent;border-radius:8px;padding:0 10px 0 6px;display:flex;align-items:center;gap:6px;overflow:hidden;cursor:grab;font-size:14px;line-height:1.3;text-align:left}.clip svg{width:34px;height:34px;flex:none}.clip span{overflow:hidden;max-height:2.6em}.clip[aria-pressed=true]{border-color:#fff;z-index:1}.clip em{font-style:normal;background:#fff;color:#A92B18;font-weight:700;border-radius:50%;width:20px;height:20px;line-height:20px;text-align:center;flex:none}.clip u{position:absolute;right:0;top:0;bottom:0;width:9px;cursor:ew-resize;background:#0005}.clip.drag{z-index:4;opacity:.85;cursor:grabbing}.clip.mk{box-shadow:0 0 0 3px var(--tur)}
+.caps{height:26px}.caps span{position:absolute;top:0;height:100%;background:#4A3B12;color:#FFDD8F;border-radius:5px;font-size:13px;line-height:26px;padding:0 6px;overflow:hidden;white-space:nowrap}
+.voice>div,.mus>div{overflow:hidden}.tr>div>button:not(.clip){width:100%;height:100%;border:0;border-radius:6px;text-align:left;padding:0 12px;font-size:14px;cursor:pointer;background:#1D3329;color:#A9E8C6}.mus{height:26px}.mus>div>button:not(.clip){background:#26304A;color:#BCCDFF}.tr>div>button:not(.clip):hover{filter:brightness(1.2)}.voice canvas{display:block;margin-top:-1px}
+#ph{position:absolute;left:96px;top:0;bottom:0;width:0;z-index:2;pointer-events:none}#ph::after{content:'';position:absolute;left:-1px;top:8px;bottom:0;width:2px;background:#fff}#ph i{position:absolute;left:-8px;top:2px;width:16px;height:16px;border-radius:4px 4px 9px 9px;background:#fff;pointer-events:auto;cursor:ew-resize;touch-action:none}
+@media(max-width:1180px){body.ed main.in{grid-template-columns:76px 250px minmax(0,1fr) 280px}}
+@media(max-width:860px){body.ed{overflow:auto}body.ed main.in{height:auto;display:flex;flex-direction:column}.top{position:sticky;top:0;z-index:6;flex-wrap:wrap}.top #ttl{order:9;flex:1 0 100%;width:100%;margin-top:4px}#sv{display:none}.stage{height:52vh}.stage:has(.work){height:auto;padding:28px 16px}.tl{order:1}.rail{order:2;flex-direction:row;overflow-x:auto;position:sticky;top:98px;z-index:5;border:0;border-block:1px solid var(--line)}.rail button{min-width:72px}.panel{order:3;border:0;max-height:none}.insp{order:4;border:0;border-top:1px solid var(--line)}.tools{grid-template-columns:1fr;justify-items:center;padding:6px 8px}.tools .mid{order:-1}.tools .zoom{display:none}.lib{grid-template-columns:repeat(6,1fr);max-height:300px;overflow:auto}.tr>b{width:96px}#clk{min-width:0}}
+.todo{margin:0 0 20px}.todo ol{list-style:none;counter-reset:n;margin:14px 0 0;padding:0;display:grid;gap:12px}.todo li{counter-increment:n;padding-left:44px;position:relative;display:grid;gap:2px;color:var(--mut)}.todo li::before{content:counter(n,bengali);position:absolute;left:0;top:-1px;width:30px;height:30px;line-height:30px;text-align:center;border-radius:50%;background:var(--up);font-weight:700}.todo .on{color:var(--ink)}.todo .on::before{background:var(--pri);color:#fff}.todo .ok::before{content:'✓';background:#1D4030;color:#A9E8C6}.todo .row{margin-top:8px}
+</style>
+</head>
+<body>
+<header><div class="in"><b>বাংলা ভিডিও স্টুডিও</b><nav id="nav"></nav></div></header>
+<main class="in" id="app"></main>
+<div id="msg" role="status" aria-live="polite"></div>
+<script>
+const $ = (s, r = document) => r.querySelector(s), app = $('#app');
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
+const bn = (n) => String(n).replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[d]);
+const TABS = {make: 'ভিডিও', words: 'কিওয়ার্ড', agents: 'এজেন্ট', settings: 'সেটিংস'};
+const STEP = {plan: 'হুক', keywords: 'কিওয়ার্ড', research: 'গবেষণা', script: 'স্ক্রিপ্ট', facts: 'তথ্য যাচাই', package: 'টাইটেল', voice: 'ভয়েস', render: 'QA ও ভিডিও'};
+const STATE = {queued: 'লাইনে আছে', working: 'কাজ চলছে', review: 'আপনার দেখা দরকার', done: 'তৈরি', error: 'থেমে গেছে'};
+let st, timer, msgT, agent = 'yt-script', sect = 'keys', tabs = {}, drafts = {}, results = {}, last;
+
+const say = (t) => { $('#msg').textContent = t; clearTimeout(msgT); msgT = setTimeout(() => ($('#msg').textContent = ''), 6000); };
+async function api(path, data, type) {
+  const opt = data === undefined ? {} : {method: 'POST', headers: {'X-Studio': '1', 'Content-Type': type || 'application/json'}, body: type ? data : JSON.stringify(data)};
+  let r;
+  try { r = await fetch('/api/' + path, opt); } catch { throw new Error('সফটওয়্যার বন্ধ হয়ে গেছে। start ফাইলটা আবার খুলুন।'); }
+  const j = await r.json(); if (!r.ok) throw new Error(j.error || 'সমস্যা হয়েছে'); return j;
+}
+// বোতাম চাপার সময় বন্ধ রাখে, ভুল হলে জানায়
+async function busy(b, text, fn) {
+  const old = b?.textContent; if (b) { b.disabled = true; if (text) b.textContent = text; }
+  try { return await fn(); } catch (e) { say(e.message); } finally { if (b?.isConnected) { b.disabled = false; b.textContent = old; } }
+}
+const subnav = (items, cur) => `<div class="sub">${Object.entries(items).map(([k, t]) => `<button data-sub="${k}" aria-pressed="${k === cur}">${t}</button>`).join('')}</div>`;
+// একই পাতার ভেতরের ট্যাব: সব ঘর পাতায় থাকে, তাই না সেভ করা লেখা হারায় না
+function subtabs(set) {
+  const open = (k) => { set(k); app.querySelectorAll('[data-sub]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.sub === k)); app.querySelectorAll('[data-pane]').forEach((x) => (x.hidden = x.dataset.pane !== k)); };
+  app.querySelectorAll('[data-sub],[data-open]').forEach((b) => (b.onclick = () => open(b.dataset.sub || b.dataset.open)));
+}
+const go = (h) => { if (location.hash === '#' + h) route(); else location.hash = h; };
+function route() {
+  clearTimeout(timer);
+  if (E && location.hash !== '#v/' + E.id) closeEditor();
+  if (last !== location.hash) { last = location.hash; scrollTo(0, 0); }
+  const [tab = 'make', id] = location.hash.slice(1).split('/');
+  const t = tab === 'v' ? 'make' : TABS[tab] ? tab : 'make';
+  $('#nav').innerHTML = Object.entries(TABS).map(([k, v]) => `<button data-go="${k}" ${k === t ? 'aria-current="page"' : ''}>${v}</button>`).join('');
+  (tab === 'v' ? () => project(id) : {make, words, agents, settings}[t])();
+}
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (b) { if (b.dataset.sect) sect = b.dataset.sect; if (b.dataset.agent) agent = b.dataset.agent; go(b.dataset.go); } const h = e.target.closest('[data-stop]'); if (h) busy(h, 'থামছে', () => api(`projects/${h.dataset.stop}/stop`, {})); const c = e.target.closest('[data-copy]'); if (c) navigator.clipboard.writeText($('#' + c.dataset.copy).textContent).then(() => say('কপি হয়েছে')); });
+
+// নতুন চ্যানেলের শুরু: সব হয়ে গেলে নিজেই সরে যায়
+function todo(l) {
+  const box = $('#todo'); if (!box) return; if (l) drafts.real = l.some((p) => p.status === 'done' && !p.sample);
+  const mine = (k) => { try { return localStorage.getItem(k) === '1'; } catch { return false; } };
+  const steps = [
+    [!needKey(), 'Gemini key বসান', 'আপনার API-টা এখানেই লাগবে। স্ক্রিপ্ট আর কণ্ঠ দুটোই এটা দিয়ে হয়।', '<button class="btn s" data-go="settings" data-sect="keys">key বসান</button>'],
+    [mine('yt'), 'YouTube চ্যানেল আর Facebook পেজ খুলুন', 'দুটোই ফ্রি। নাম আর পরিচয় এজেন্ট লিখে দেবে।', '<button class="btn alt s" data-go="agents" data-agent="channel-setup">নাম ও পরিচয় লেখাও</button><a class="btn alt s" href="https://www.youtube.com/create_channel" target="_blank" rel="noreferrer">চ্যানেল খুলুন</a><a class="btn alt s" href="https://www.facebook.com/pages/create" target="_blank" rel="noreferrer">পেজ খুলুন</a><button class="btn alt s" data-mine="yt">খুলেছি</button>'],
+    [st.settings.channel !== 'আমার চ্যানেল' && Boolean(st.logo), 'সফটওয়্যারে চ্যানেলের নাম আর লোগো দিন', 'সব ভিডিও, থাম্বনেইল আর ওয়াটারমার্কে বসে যাবে।', '<button class="btn s" data-go="settings" data-sect="chan">নাম ও লোগো দিন</button>'],
+    [Boolean(drafts.real), 'প্রথম ভিডিও বানান', 'নিচে বিষয় লিখুন, বা এজেন্টদের ওপর ছেড়ে দিন।', ''],
+    [mine('up'), 'ভিডিওটা আপলোড করুন', 'এডিটরের "পোস্ট" ঘরে ডেসক্রিপশন আর ট্যাগ তৈরি থাকবে, কপি করে বসান।', '<button class="btn alt s" data-mine="up">করেছি</button>'],
+  ], now = steps.findIndex((x) => !x[0]);
+  box.innerHTML = now < 0 ? '' : `<div class="card todo"><h2>আজকের কাজ: নতুন চ্যানেল শুরু</h2><p class="mut">ফ্রি Gemini key দিয়েই সব হয়। বিলিং চালু key দিলে মাসে সর্বোচ্চ $${bn(st.settings.monthlyCap)} পর্যন্ত খরচ হতে পারে, সীমাটা সেটিংসে বদলানো যায়।</p><ol>${steps.map(([ok, t, d, b], i) => `<li class="${ok ? 'ok' : i === now ? 'on' : ''}"><b>${t}</b>${ok ? '' : `<span class="mut">${d}</span>${i === now && b ? `<div class="row">${b}</div>` : ''}`}</li>`).join('')}</ol></div>`;
+}
+document.addEventListener('click', (e) => { const m = e.target.closest('[data-mine]'); if (m) { try { localStorage.setItem(m.dataset.mine, '1'); } catch { /* জরুরি নয় */ } todo(); } }, true);
+const needKey = () => st.settings.brain === 'gemini' && !st.keys.GEMINI_API_KEY;
+function make() {
+  app.innerHTML = `<h1>কোন বিষয়ে ভিডিও বানাবেন?</h1><p class="mut">বিষয় লিখুন, বাকি কাজ এজেন্টরা করবে। একাধিক বিষয় দিলে পরপর বানাবে।</p>
+  <div id="todo"></div>
+  <div class="half"><div class="card"><h2>নিজে বিষয় দিন</h2><label for="topic">বিষয়</label><textarea id="topic" placeholder="যেমন: বারবার ব্যবহার করা পোড়া তেলে ভাজা সিঙ্গারা">${esc(drafts.topic)}</textarea>
+  <div class="row"><button class="btn" id="start">ভিডিও বানাও</button><button class="btn alt" id="idea">আইডিয়া দাও</button><button class="btn alt" id="sample">নমুনা ভিডিও বানাও</button></div><div id="ideas" class="list"></div></div>
+  <div class="card"><h2>অথবা এজেন্টদের ওপর ছেড়ে দিন</h2><p>ম্যানেজার এজেন্ট নতুন বিষয় ভাববে, মানুষ কী খোঁজে তা মিলিয়ে সেরাগুলো বাছবে, তারপর পুরো দল ভিডিও বানাবে।</p>
+    <label for="hint">কোন দিকে (না লিখলেও চলবে)</label><input type="text" id="hint" placeholder="যেমন: বাচ্চাদের টিফিন" value="${esc(drafts.hint)}">
+    <div class="row"><label for="cnt" style="margin:0">কয়টা ভিডিও</label><select id="cnt" class="field">${[1, 2, 3, 4, 5].map((n) => `<option value="${n}">${bn(n)}</option>`).join('')}</select><button class="btn" id="auto">দলকে কাজ দাও</button></div><div id="team"></div></div></div>
+  <h2>আপনার ভিডিও</h2><div class="vids" id="list"></div>`;
+  todo();
+  $('#hint').oninput = (e) => (drafts.hint = e.target.value);
+  $('#auto').onclick = (e) => busy(e.target, 'শুরু হচ্ছে', async () => { await api('team', {count: +$('#cnt').value, hint: $('#hint').value}); tick(); });
+  const T = $('#topic'); T.oninput = () => (drafts.topic = T.value);
+  $('#start').onclick = (e) => busy(e.target, 'শুরু হচ্ছে', async () => { const p = await api('projects', {topic: T.value}); drafts.topic = ''; go('v/' + p.id); });
+  $('#sample').onclick = (e) => busy(e.target, 'শুরু হচ্ছে', async () => go('v/' + (await api('sample', {})).id));
+  $('#idea').onclick = (e) => busy(e.target, 'ভাবছে', async () => {
+    const r = await api('ideas', {hint: T.value}), box = $('#ideas'); if (!box) return;
+    box.innerHTML = r.map((x, i) => `<button class="item" data-i="${i}"><span><b>${esc(x.topic)}</b><br><small>${esc(x.why)}</small></span></button>`).join('');
+    box.onclick = (ev) => { const b = ev.target.closest('[data-i]'); if (b) { T.value = drafts.topic = r[b.dataset.i].topic; box.innerHTML = ''; T.focus(); } };
+  });
+  const tick = async () => {
+    clearTimeout(timer);
+    try {
+      const [l, t] = await Promise.all([api('projects'), api('team')]), box = $('#list'); if (!box) return;
+      todo(l);
+      $('#team').innerHTML = t.error ? `<div class="note bad">${esc(t.error)}</div>` : t.text ? `<div class="note"><b>${esc(t.text)}</b>${t.picks.length ? `<ul>${t.picks.map((x) => `<li>${esc(x.topic)}${x.keyword ? ` (${esc(x.keyword)}, স্কোর ${bn(x.score)})` : ''}</li>`).join('')}</ul>` : ''}</div>` : '';
+      $('#auto').disabled = t.busy;
+      const html = l.map((p) => `<button class="vid" data-go="v/${p.id}">${p.thumb ? `<img src="/file/${p.id}/thumbnail.png" alt="">` : '<span class="ph"></span>'}<span><b>${esc(p.title)}</b><span class="tag ${esc(p.live ? 'working' : p.status)}">${esc(p.live?.text || STATE[p.status])}</span></span></button>`).join('') || '<p class="mut">এখনো কোনো ভিডিও নেই। ওপরে একটা বিষয় দিন, বা নমুনা ভিডিও বানিয়ে দেখুন।</p>';
+      if (box.dataset.h !== html) { box.innerHTML = html; box.dataset.h = html; }
+      if (t.busy || l.some((p) => p.live)) timer = setTimeout(tick, 2500);
+    } catch (e) { say(e.message); }
+  };
+  tick();
+}
+
+async function toWav(blob) {
+  let a;
+  try { a = await new OfflineAudioContext(1, 1, 24000).decodeAudioData(await blob.arrayBuffer()); } catch { throw new Error('এই অডিও ফাইলটা পড়া যাচ্ছে না। MP3, M4A বা WAV দিন।'); }
+  const o = new OfflineAudioContext(1, Math.ceil(a.duration * 24000), 24000), s = o.createBufferSource(); s.buffer = a; s.connect(o.destination); s.start();
+  const f = (await o.startRendering()).getChannelData(0), v = new DataView(new ArrayBuffer(44 + f.length * 2)), w = (p, t) => [...t].forEach((c, i) => v.setUint8(p + i, c.charCodeAt(0)));
+  w(0, 'RIFF'); v.setUint32(4, 36 + f.length * 2, true); w(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, 24000, true); v.setUint32(28, 48000, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, f.length * 2, true);
+  let m = 0; for (const x of f) m = Math.max(m, Math.abs(x));
+  const g = m > 0.02 ? 0.9 / m : 1; f.forEach((x, i) => v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, x * g)) * 32767, true));
+  return v.buffer;
+}
+
+function agents() {
+  const [n, d, ph] = st.skills[agent];
+  app.innerHTML = `<h1>YouTube এজেন্ট</h1><p class="mut">চ্যানেল খোলা আর চালানোর কাজ, আলাদা করে ব্যবহার করুন। এরা লিখে দেয়, নিজে কিছু প্রকাশ করে না।</p>
+  <div class="agents"><div class="pick">${Object.entries(st.skills).map(([k, x]) => `<button data-a="${k}" aria-pressed="${k === agent}"><b>${esc(x[0])}</b><small>${esc(x[1])}</small></button>`).join('')}</div>
+  <div class="stick"><div class="card"><h2 id="an">${esc(n)}</h2><label for="ai" style="font-weight:500">${esc(d)}</label><textarea id="ai" rows="7" placeholder="${esc(ph)}">${esc(drafts[agent])}</textarea><div class="row"><button class="btn" id="run">কাজ করাও</button>${agent.startsWith('my-') ? '<button class="btn alt" id="del">এই স্কিল মুছুন</button>' : ''}</div></div>
+  <div id="res"></div>
+  <details><summary>নিজের স্কিল যোগ করুন</summary><div class="card"><p>যেকোনো SKILL.md ফাইল দিন বা তার লেখা পেস্ট করুন, নতুন এজেন্ট হয়ে যাবে। স্কিলের সাথে আসা কোড এখানে চলে না, শুধু নির্দেশগুলো কাজে লাগে। বিশ্বস্ত জায়গার স্কিল দিন।</p><label for="sk">SKILL.md-এর লেখা</label><textarea id="sk"></textarea><div class="row"><button class="btn" id="addsk">যোগ করুন</button><button class="btn alt" id="skb">ফাইল বাছুন</button><input type="file" id="skf" accept=".md,.txt" hidden></div></div></details></div></div>`;
+  const cur = agent, show = () => { if (agent === cur && $('#res')) $('#res').innerHTML = results[cur] ? `<pre id="out">${esc(results[cur])}</pre><div class="row"><button class="btn alt" data-copy="out">কপি</button></div>` : ''; };
+  show();
+  const added = async (t) => { const old = Object.keys(st.skills); st = await api('custom', {text: t}); agent = Object.keys(st.skills).find((k) => !old.includes(k)) || agent; agents(); say('নতুন এজেন্ট যোগ হয়েছে'); };
+  $('#addsk').onclick = (e) => busy(e.target, 'যোগ হচ্ছে', () => added($('#sk').value));
+  $('#skb').onclick = () => $('#skf').click(); $('#skf').onchange = (e) => e.target.files[0] && busy($('#skb'), 'যোগ হচ্ছে', async () => added(await e.target.files[0].text()));
+  if ($('#del')) $('#del').onclick = (e) => { if (confirm('স্কিলটা মুছে যাবে। করব?')) busy(e.target, '', async () => { st = await api('custom/' + agent, {}); agent = 'yt-script'; agents(); }); };
+  $('#ai').oninput = (e) => (drafts[cur] = e.target.value);
+  document.querySelectorAll('[data-a]').forEach((b) => (b.onclick = () => { agent = b.dataset.a; agents(); if (innerWidth <= 760) $('#an').scrollIntoView({block: 'start'}); $('#ai').focus({preventScroll: true}); }));
+  $('#run').onclick = (e) => busy(e.target, 'কাজ করছে', async () => { results[cur] = (await api('skill', {name: cur, input: $('#ai').value})).text; show(); });
+}
+
+const big = (n) => (n == null ? '-' : bn(Math.round(n).toLocaleString('en-IN')));
+function words() {
+  app.innerHTML = `<h1>মানুষ কী খোঁজে?</h1><p class="mut">একটা শব্দ দিন, কাছাকাছি সব সার্চ আর তার চাহিদা দেখুন।</p>
+  <div class="card"><label for="kq" style="margin-top:0">কিওয়ার্ড</label><div class="find"><input type="text" id="kq" placeholder="যেমন: পোড়া তেল" value="${esc(drafts.kq)}"><button class="btn" id="kgo">খুঁজুন</button></div></div>
+  ${st.keys.YOUTUBE_API_KEY ? '' : '<div class="note"><b>key ছাড়াই চলছে।</b> মানুষ আসলে কী লিখে খোঁজে তা দেখাবে, চাহিদার স্কোরটা আন্দাজ।</div>'}
+  <div id="kres" style="margin-top:16px"></div><h2>ট্র্যাক করা কিওয়ার্ড</h2><div id="ktr"></div>
+  <h2>আসল সার্চ ভলিউম যোগ করুন</h2><div class="card"><p>আসল মাসিক সার্চ সংখ্যা শুধু Google Keyword Planner দেয়। সেখান থেকে CSV নামিয়ে এখানে দিন, এরপর সব জায়গায় ওই সংখ্যাই ব্যবহার হবে। <a href="https://ads.google.com/aw/keywordplanner/home" target="_blank" rel="noreferrer">Keyword Planner খুলুন</a></p><div class="row"><button class="btn alt" id="cb">CSV দিন</button><input type="file" id="cf" accept=".csv,.tsv,.txt" hidden></div></div>`;
+  const show = () => { const r = results.kw, b = $('#kres'); if (!r || !b) return;
+    // যে তথ্য একটাতেও নেই সেই কলাম দেখাই না
+    const vol = r.keywords.some((k) => k.volume != null), yt = r.keywords.some((k) => k.yt);
+    b.innerHTML = `${r.notes.map((n) => `<p class="small">${esc(n)}</p>`).join('')}<div class="card tw"><table class="kw"><thead><tr><th>কিওয়ার্ড</th><th>চাহিদার স্কোর</th>${vol ? '<th>মাসে সার্চ</th>' : ''}${yt ? '<th>দিনে ভিউ</th><th>নতুন ভিডিও (১ বছর)</th>' : ''}<th></th></tr></thead><tbody>${r.keywords.map((k, i) => `<tr><td><b>${esc(k.text)}</b>${k.yt?.top?.[0] ? `<br><span class="small">সেরা: ${esc(k.yt.top[0].title)} (${big(k.yt.top[0].views)} ভিউ)</span>` : ''}</td><td class="n" data-l="চাহিদার স্কোর"><span class="score"><i style="--v:${+k.score}"></i>${bn(k.score)}${k.volume == null && !k.yt ? ' <span class="small">আন্দাজ</span>' : ''}</span></td>${vol ? `<td class="n" data-l="মাসে সার্চ">${big(k.volume)}</td>` : ''}${yt ? `<td class="n" data-l="দিনে ভিউ">${big(k.yt?.perDay)}</td><td class="n" data-l="নতুন ভিডিও (১ বছর)">${k.yt ? bn(k.yt.fresh) + '/' + bn(k.yt.videos) : '-'}</td>` : ''}<td class="n"><button class="btn alt s" data-mk="${i}">ভিডিও বানাও</button> <button class="btn alt s" data-tr="${i}">ট্র্যাক</button></td></tr>`).join('')}</tbody></table></div>`;
+    b.onclick = (e) => { const m = e.target.closest('[data-mk]'), t = e.target.closest('[data-tr]'); if (m) { drafts.topic = r.keywords[m.dataset.mk].text; go('make'); } if (t) busy(t, 'হচ্ছে', async () => { list(await api('keywords/track', {text: r.keywords[t.dataset.tr].text, on: true})); say('ট্র্যাক শুরু হয়েছে'); }); }; };
+  const list = (l) => { const b = $('#ktr'); if (!b) return; b.innerHTML = l.length ? `<div class="card tw"><table class="kw"><thead><tr><th>কিওয়ার্ড</th><th>দিনে ভিউ</th><th>আগের মাপ থেকে</th><th>শেষ মাপ</th><th></th></tr></thead><tbody>${l.map((x, i) => { const a = x.history.at(-1), o = x.history.at(-2), d = a && o && o.perDay ? Math.round((a.perDay / o.perDay - 1) * 100) : null; return `<tr><td><b>${esc(x.text)}</b></td><td class="n" data-l="দিনে ভিউ">${big(a?.perDay)}</td><td class="n" data-l="আগের মাপ থেকে">${d == null ? '-' : (d > 0 ? '+' : '') + bn(d) + '%'}</td><td class="n" data-l="শেষ মাপ">${a ? new Date(a.t).toLocaleDateString('bn-BD') : 'এখনো মাপা হয়নি'}</td><td><button class="btn alt s" data-x="${i}">বাদ দিন</button></td></tr>`; }).join('')}</tbody></table></div>` : '<p class="mut">ওপরের তালিকায় "ট্র্যাক" চাপলে সফটওয়্যার সপ্তাহে একবার নিজে মেপে রাখবে। এতে YouTube key লাগে।</p>';
+    b.onclick = (e) => { const t = e.target.closest('[data-x]'); if (t) busy(t, '', async () => list(await api('keywords/track', {text: l[t.dataset.x].text, on: false}))); }; };
+  const run = () => busy($('#kgo'), 'খুঁজছে', async () => { results.kw = await api('keywords', {q: $('#kq').value}); show(); });
+  $('#kq').oninput = (e) => (drafts.kq = e.target.value); $('#kq').onkeydown = (e) => e.key === 'Enter' && run(); $('#kgo').onclick = run;
+  $('#cb').onclick = () => $('#cf').click();
+  $('#cf').onchange = (e) => e.target.files[0] && busy($('#cb'), 'যোগ হচ্ছে', async () => { const r = await api('keywords/csv', e.target.files[0], 'text/csv'); say(`${bn(r.count)}টা কিওয়ার্ডের ভলিউম যোগ হয়েছে`); });
+  show(); api('keywords/track').then(list).catch((e) => say(e.message));
+}
+
+function settings() {
+  const s = st.settings, opt = (o, v) => Object.entries(o).map(([k, t]) => `<option value="${esc(k)}" ${k === v ? 'selected' : ''}>${esc(t)}</option>`).join('');
+  const P = (n) => `data-pane="${n}" ${n === sect ? '' : 'hidden'}`;
+  app.innerHTML = `<h1>সেটিংস</h1><p class="mut">যা বদলাবেন, নিজে নিজেই সেভ হবে। শুধু key দিলে পাশের বোতাম চাপুন।</p>${subnav({keys: 'key ও খরচ', chan: 'চ্যানেল', wm: 'ওয়াটারমার্ক', video: 'ভিডিও ও কণ্ঠ', auto: 'নিজে নিজে চলা'}, sect)}
+  <div ${P('keys')}>
+  <h2 style="margin-top:0">Gemini key</h2><div class="card"><p>${st.keys.GEMINI_API_KEY ? '<b>✓ key বসানো আছে।</b> বদলাতে চাইলে নতুনটা দিন।' : 'স্ক্রিপ্ট আর AI কণ্ঠের জন্য লাগে।'} <a href="https://aistudio.google.com/apikey" target="_blank" rel="noreferrer">এখান থেকে key নিন</a>। ফ্রি key দিলে টাকা কাটার সুযোগই নেই। বিলিং চালু key দিলে নিচের খরচের সীমাটা দেখে নিন।</p>
+    <label for="gk">key</label><div class="find"><input type="password" id="gk" autocomplete="off" placeholder="${st.keys.GEMINI_API_KEY ? 'বসানো আছে' : 'key এখানে পেস্ট করুন'}"><button class="btn" data-key="GEMINI_API_KEY" data-in="gk">key সেভ করুন</button></div><p class="small" style="margin-top:10px">key শুধু এই কম্পিউটারের .env ফাইলে থাকে, Git-এ যায় না। ফ্রি key-তে পাঠানো লেখা Google নিজেদের উন্নয়নে ব্যবহার করতে পারে।</p></div>
+  <h2>YouTube key (না দিলেও চলবে)</h2><div class="card"><p>${st.keys.YOUTUBE_API_KEY ? '<b>✓ key বসানো আছে।</b>' : '<b>ভিডিও বানাতে এটা লাগে না, এখন বাদ দিন।</b> পরে চাইলে কোন বিষয়ের ভিডিও দিনে কত ভিউ পায় তা মাপতে দিতে পারেন। কার্ড বা পেমেন্ট লাগে না।'} <a href="https://console.cloud.google.com/apis/library/youtube.googleapis.com" target="_blank" rel="noreferrer">এখানে YouTube Data API v3 চালু করুন</a>, তারপর <a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noreferrer">এখান থেকে API key নিন</a>। দিনে ১০০টা সার্চ ফ্রি।</p><label for="yk">key</label><div class="find"><input type="password" id="yk" autocomplete="off" placeholder="${st.keys.YOUTUBE_API_KEY ? 'বসানো আছে' : 'key এখানে পেস্ট করুন'}"><button class="btn" data-key="YOUTUBE_API_KEY" data-in="yk">key সেভ করুন</button></div></div>
+  <h2>খরচের সীমা</h2><div class="card"><label for="monthlyCap" style="margin-top:0">মাসে সর্বোচ্চ খরচ (ডলার)</label><input type="number" id="monthlyCap" min="0" max="500" step="1" value="${s.monthlyCap}"><p class="small">এ মাসে আনুমানিক $${bn(st.spent.usd.toFixed(3))}, ${bn(st.spent.calls)} বার ব্যবহার। ফ্রি key হলে আসল খরচ শূন্য। সীমা ছুঁলে সফটওয়্যার Gemini ব্যবহার বন্ধ রাখে। হিসাবটা আনুমানিক, আসল বিল Google-এ দেখুন।</p></div>
+  <h2>ElevenLabs (ঐচ্ছিক)</h2><div class="card"><p>ফ্রি প্ল্যানে কমার্শিয়াল লাইসেন্সের উল্লেখ নেই, তাই আয় করা চ্যানেলে ব্যবহারের আগে শর্ত দেখুন।</p><label for="ek">key ${st.keys.ELEVENLABS_API_KEY ? '(বসানো আছে)' : ''}</label><div class="find"><input type="password" id="ek" autocomplete="off" placeholder="${st.keys.ELEVENLABS_API_KEY ? 'বসানো আছে' : 'key এখানে পেস্ট করুন'}"><button class="btn" data-key="ELEVENLABS_API_KEY" data-in="ek">key সেভ করুন</button></div>
+    <label for="elevenVoiceId">Voice ID</label><input type="text" id="elevenVoiceId" value="${esc(s.elevenVoiceId)}"></div></div>
+  <div ${P('chan')}><div class="card"><label for="channel" style="margin-top:0">চ্যানেলের নাম</label><input type="text" id="channel" value="${esc(s.channel)}">
+    <label>লোগো</label><div class="row" style="margin-top:0">${st.logo ? `<img src="/logo?${Date.now()}" alt="এখনকার লোগো" style="height:64px;max-width:200px;object-fit:contain">` : '<span class="mut">এখনো দেওয়া হয়নি</span>'}<button class="btn alt" id="lb">লোগো দিন</button><input type="file" id="lf" hidden accept="image/png,image/jpeg,image/webp"></div>
+    <label for="profile">আপনার কথা বলার ধরন ও নিয়ম</label><textarea id="profile" rows="5" placeholder="কাদের জন্য বলছেন, কোন শব্দ ব্যবহার করেন, কোনটা কখনো বলবেন না">${esc(s.profile)}</textarea></div>
+  </div><div ${P('wm')}><div class="card wm"><div><label class="chk" style="margin-top:0"><input type="checkbox" id="wmOn" ${s.wmOn ? 'checked' : ''}> ভিডিওতে ছোট ওয়াটারমার্ক দাও</label>
+    <label for="wmText">লেখা</label><input type="text" id="wmText" maxlength="40" placeholder="${esc(s.channel)}" value="${esc(s.wmText)}">
+    <label class="chk"><input type="checkbox" id="wmLogo" ${s.wmLogo ? 'checked' : ''} ${st.logo ? '' : 'disabled'}> লোগোও দেখাও ${st.logo ? '' : '(আগে ওপরে লোগো দিন)'}</label>
+    <label for="wmPos">কোথায়</label><select id="wmPos">${opt({tr: 'ওপরে ডানে', tl: 'ওপরে বাঁয়ে', br: 'নিচে ডানে', bl: 'নিচে বাঁয়ে', move: 'জায়গা বদলাবে (কেটে বাদ দেওয়া কঠিন)'}, s.wmPos)}</select>
+    <label for="wmSize">আকার</label><input type="range" id="wmSize" min="20" max="72" value="${s.wmSize}" style="width:100%"><label for="wmOpacity">কতটা স্পষ্ট</label><input type="range" id="wmOpacity" min="0.1" max="1" step="0.05" value="${s.wmOpacity}" style="width:100%"></div><div id="prev" aria-hidden="true"></div></div>
+  </div><div ${P('video')}><div class="card">
+    <label for="brain" style="margin-top:0">কে লিখবে</label><select id="brain">${opt({gemini: 'Gemini (ফ্রি key)', claude: 'Claude Code (আপনার সাবস্ক্রিপশন, আলাদা ইনস্টল লাগে)', codex: 'Codex (ChatGPT সাবস্ক্রিপশন, আলাদা ইনস্টল লাগে)'}, s.brain)}</select>
+    <label for="voice">কণ্ঠ</label><select id="voice">${opt({gemini: 'Gemini (ফ্রি key)', elevenlabs: 'ElevenLabs', none: 'কণ্ঠ ছাড়া'}, s.voice)}</select>
+    <label for="voiceName">Gemini-র কোন কণ্ঠ</label><select id="voiceName">${opt({Kore: 'Kore', Aoede: 'Aoede', Zephyr: 'Zephyr', Puck: 'Puck', Charon: 'Charon'}, s.voiceName)}</select>
+    <label for="music">মিউজিক</label><select id="music">${opt({auto: 'প্রতি ভিডিওতে নতুন, কোডে তৈরি (কপিরাইট নেই)', none: 'মিউজিক ছাড়া', ...Object.fromEntries(st.tracks.map((t) => [t, t]))}, s.music)}</select><p class="small">নিজের গান দিতে assets/music ফোল্ডারে রাখুন। Suno-র ফ্রি প্ল্যানের গান শুধু অবাণিজ্যিক কাজে চলে, আয় করা চ্যানেলে দেবেন না।</p>
+    <label for="quality">মান</label><select id="quality">${opt({auto: `এই পিসির জন্য নিজে বাছবে (এখন ${st.machine.quality}p)`, 1080: '1080p', 720: '720p (দ্রুত)', 540: '540p (খুব পুরোনো পিসি)'}, s.quality)}</select><p class="small">এই পিসি: ${bn(st.machine.cpus)} থ্রেড, ${bn(st.machine.ram)}GB র‍্যাম। ${st.machine.minutes ? `৬০ সেকেন্ডের ভিডিও রেন্ডারে প্রায় ${bn(st.machine.minutes)} মিনিট।` : 'প্রথম ভিডিওর পর সময়ের হিসাব দেখাবে।'}</p></div></div>
+  <div ${P('auto')}><div class="card"><label for="autoDaily" style="margin-top:0">প্রতিদিন নিজে থেকে কয়টা ভিডিও</label><select id="autoDaily">${opt({0: 'বন্ধ', 1: '১টা', 2: '২টা', 3: '৩টা'}, String(s.autoDaily))}</select><p class="small">সফটওয়্যার খোলা থাকলে দিনে একবার নিজেই বানিয়ে রাখবে। প্রকাশ করবেন আপনি।</p><label for="autoHint">রোজকার ভিডিও কোন দিকে</label><input type="text" id="autoHint" value="${esc(s.autoHint)}">
+    <label class="chk"><input type="checkbox" id="autoApprove" ${s.autoApprove ? 'checked' : ''}> কোনো সতর্কতা না থাকলে স্ক্রিপ্ট না দেখিয়েই ভিডিও বানাও</label></div></div>`;
+  subtabs((k) => (sect = k));
+  const collect = () => ({...Object.fromEntries(['channel', 'profile', 'brain', 'voice', 'voiceName', 'music', 'quality', 'elevenVoiceId', 'wmText', 'wmPos', 'autoHint'].map((k) => [k, $('#' + k).value.trim()])), ...Object.fromEntries(['monthlyCap', 'autoDaily', 'wmSize', 'wmOpacity'].map((k) => [k, +$('#' + k).value])), ...Object.fromEntries(['autoApprove', 'wmOn', 'wmLogo'].map((k) => [k, $('#' + k).checked]))});
+  const prev = () => { const c = collect(), z = 234 / 1080, p = c.wmPos === 'move' ? 'tr' : c.wmPos, t = c.wmText || (c.wmLogo ? '' : c.channel);
+    $('#prev').innerHTML = `<div class="ch" style="top:21px;left:13px;font-size:9px">${esc(c.channel)}</div><u></u><div class="big" style="top:258px">ভিডিওর লেখা</div><div class="cap" style="bottom:65px">সাবটাইটেল</div>${c.wmOn ? `<div style="${p[0] === 't' ? 'top' : 'bottom'}:${(p === 'tl' ? 196 : p[0] === 't' ? 116 : 84) * z}px;${p[1] === 'l' ? 'left' : 'right'}:${60 * z}px;opacity:${c.wmOpacity};font-size:${c.wmSize * z}px">${c.wmLogo && st.logo ? `<img src="/logo" alt="" style="height:${c.wmSize * 1.5 * z}px">` : ''}${esc(t)}</div>` : ''}`; };
+  app.oninput = () => $('#prev') && prev(); prev();
+  app.onchange = async (e) => {
+    if (!$('#prev') || ['password', 'file'].includes(e.target.type) || !e.target.id || !$('#monthlyCap').value) return;
+    try { st = await api('settings', collect()); say('সেভ হয়েছে'); } catch (x) { say(x.message); }
+  };
+  document.querySelectorAll('[data-key]').forEach((b) => (b.onclick = () => busy(b, 'সেভ হচ্ছে', async () => { await api('settings', collect()); st = await api('key', {name: b.dataset.key, value: $('#' + b.dataset.in).value}); settings(); say('key সেভ হয়েছে'); })));
+  $('#lb').onclick = () => $('#lf').click();
+  $('#lf').onchange = (e) => e.target.files[0] && busy($('#lb'), 'যোগ হচ্ছে', async () => { await api('settings', collect()); st = await api('logo', e.target.files[0], e.target.files[0].type); settings(); say('লোগো যোগ হয়েছে'); });
+}
+addEventListener('hashchange', route);
+</script>
+<script src="/player.js"></script>
+<script src="/editor.js"></script>
+<script>
+api('status').then((s) => { st = s; route(); }).catch((e) => (app.textContent = e.message));
+</script>
+</body>
+</html>
